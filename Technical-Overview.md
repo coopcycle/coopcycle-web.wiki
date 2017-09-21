@@ -1,4 +1,8 @@
-This project contains everything needed to run the platform. 
+This repository is a monolith containing the platform itself.
+It is basically a PHP application backed by a PostgreSQL database + Redis/Node.js code to power the realtime services.
+It also provides a routing service with [OSRM](http://project-osrm.org/).
+
+![alt tag](https://raw.githubusercontent.com/coopcycle/coopcycle-web/master/docs/img/technical-overview.png)
 
 ### The HTTP API
 
