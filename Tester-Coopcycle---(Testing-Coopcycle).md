@@ -11,6 +11,8 @@ Donc c'est super!
 
 Une instance de test est accessible : https://demo.coopcycle.org/fr/ (avec la carte de Paris). Utilisez la à votre guise (création de comptes, de commandes, etc.) **Tout** est censer marcher (le paiement, les addresses farfelues, etc.). L'instance est réinitialisée tout les soirs (comptes, restaurants, commandes sont supprimés).
 
+Le paiement est fait via Stripe, vous pouvez utiliser [les cartes de test](https://stripe.com/docs/testing#cards). Certains numéros sont fait pour provoquer des erreurs de paiement intéressantes à tester.
+
 - Tester comme client : passer commande
 
 - Tester comme client existant : passer commande puis continuer à tester. Ce cas est intéressant, car vous aurez accès à votre profil (commandes passées, édition d'informations persos) et aurez un carnet d'adresses (préchargement à la commande).
@@ -38,6 +40,8 @@ One nice way to get involved into the project is to test it. More testing means 
 ### How to test ?
 
 A demo instance is running at : https://demo.coopcycle.org/fr/ (located at Paris). You can use it as much as you want - create accounts, orders, aso. It is reseted every day at midnight (= all accounts, orders, restaurants, are deleted).
+
+Payment is done thanks to Stripe, you can use [testing cards](https://stripe.com/docs/testing#cards). Some numbers are meant to fail, use them!
 
 - Testing as a customer : follow the checkout process
 
