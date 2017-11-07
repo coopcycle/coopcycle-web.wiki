@@ -1,4 +1,6 @@
-Commands that you can run in development for some goodness:
+#### Commands that you can run in development for some goodness
+
+<hr>
 
 ```
 docker-compose run php bin/demo
