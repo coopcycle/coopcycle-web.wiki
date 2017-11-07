@@ -4,4 +4,4 @@ Our different repos list is here : [[ Our repos comprehensive list ]].
 
 A technical overview is available here : [[ Technical Overview ]].
 
-Symfony commands to help you during development : [[ Symfony commands ]].
+Symfony commands to help you during development : [[ Symfony commands ]].
