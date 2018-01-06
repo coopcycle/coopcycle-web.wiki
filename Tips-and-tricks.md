@@ -9,3 +9,9 @@ docker-compose exec postgres psql -U postgres -d coopcycle
 ```
 docker-compose run redis redis-cli -h redis -p 6379
 ```
+
+### Testing the Webpack production build locally
+
+```
+docker-compose run -e NODE_ENV=production webpack node_modules/.bin/webpack -p
+```
