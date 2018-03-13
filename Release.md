@@ -1,4 +1,4 @@
-Here's our process to manage our development target.
+Here's our process to manage our development targets.
 
 * [A Trello](https://trello.com/b/O5saomQC/roadmap) opened to contributors give the main target/feature for each iteration/release.
 
