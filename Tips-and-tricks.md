@@ -16,4 +16,4 @@ docker-compose run redis redis-cli -h redis -p 6379
 docker-compose run webpack node_modules/.bin/encore production --json > stats.json
 ```
 
-Then you can upload the `stats.json` file [here](http://webpack.github.io/analyse/)
+Then you can upload the `stats.json` file on [Webpack Analyse Tool](http://webpack.github.io/analyse/)
