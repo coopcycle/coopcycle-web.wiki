@@ -13,7 +13,7 @@ docker-compose run redis redis-cli -h redis -p 6379
 ### Profiling the Webpack production build locally
 
 ```
-docker-compose run webpack node_modules/.bin/encore production --progress --profile --json > stats.json
+docker-compose run webpack node_modules/.bin/encore production --json > stats.json
 ```
 
 Then you can upload the `stats.json` file [here](http://webpack.github.io/analyse/)
