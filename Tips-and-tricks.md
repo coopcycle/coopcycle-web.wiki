@@ -10,8 +10,10 @@ docker-compose exec postgres psql -U postgres -d coopcycle
 docker-compose run redis redis-cli -h redis -p 6379
 ```
 
-### Testing the Webpack production build locally
+### Profiling the Webpack production build locally
 
 ```
-docker-compose run -e NODE_ENV=production webpack node_modules/.bin/webpack -p
+docker-compose run webpack node_modules/.bin/encore production --progress --profile --json > stats.json
 ```
+
+Then you can upload the `stats.json` file [here](http://webpack.github.io/analyse/)
