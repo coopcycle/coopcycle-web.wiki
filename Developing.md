@@ -16,4 +16,11 @@ Access: direct
 
 You can now create dashboards.
 
+### Configuring Firebase Cloud Messaging
+
+It is possible to [test remote push notifications](https://github.com/coopcycle/coopcycle-app/wiki/Using-the-Android-Emulator#testing-remote-push-notifications) locally on Android using the emulator. 
+
+To achieve this, you need to define `fcm_server_api_key` in `app/config/parameters.yml` 
+
+In [Firebase Console](https://console.firebase.google.com/), go to _Settings > Cloud Messaging_ & grab the **Sender ID**
 
