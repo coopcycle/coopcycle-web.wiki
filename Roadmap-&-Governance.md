@@ -1,0 +1,28 @@
+To limit the number of tools & mental charge, we use GitHub for project management. 
+
+### Issues
+
+The smallest unit of work are [issues](https://help.github.com/en/github/managing-your-work-on-github/about-issues). 
+<br>
+If you find a bug or want to request a feature, make sure to open an issue, so that it is not lost. 
+<br>
+Please try to write a **short, meaningful** when opening issues. You can use the **description** to provide further details (screenshots, videos)
+
+### Project boards
+
+We use [project boards](https://github.com/orgs/coopcycle/projects) to group issues into "themes".
+<br>
+This allows to have a high-level overview of the whole project.
+
+### Milestones
+
+On regular basis, we try to define [milestones](https://help.github.com/en/github/managing-your-work-on-github/about-milestones). Each milestone lasts **a month**
+
+### How issues are prioritized
+
+There are lots of features everybody wants to see in the platform, unfortunately the resources are limited. 
+
+An issue has higher priority when:
+- It makes users lose time every day, generating frustration
+- It would allow to acquire new customers
+- It can be shared by several users
