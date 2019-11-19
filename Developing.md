@@ -1,3 +1,23 @@
+### Connect to PostgreSQL through Docker
+
+```
+docker-compose exec postgres psql -U postgres -d coopcycle
+```
+
+### Connect to Redis through Docker
+
+```
+docker-compose run redis redis-cli -h redis -p 6379
+```
+
+### Profiling the Webpack production build locally
+
+```
+docker-compose run webpack node_modules/.bin/encore production --json > stats.json
+```
+
+Then you can upload the `stats.json` file on [Webpack Analyse Tool](http://webpack.github.io/analyse/)
+
 ### Configure Grafana for development
 
 Grafana is available on [localhost:3000](http://localhost:3000). 
@@ -23,4 +43,3 @@ It is possible to [test remote push notifications](https://github.com/coopcycle/
 To achieve this, you need to define `fcm_server_api_key` in `app/config/parameters.yml` 
 
 In [Firebase Console](https://console.firebase.google.com/), go to _Settings > Cloud Messaging_ & grab the **Sender ID**
-
