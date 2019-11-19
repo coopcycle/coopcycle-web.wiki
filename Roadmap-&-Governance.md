@@ -16,7 +16,9 @@ This allows to have a high-level overview of the whole project.
 
 ### Milestones
 
-On regular basis, we try to define [milestones](https://help.github.com/en/github/managing-your-work-on-github/about-milestones). Each milestone lasts **a month**
+On regular basis, we try to define the next [milestones](https://help.github.com/en/github/managing-your-work-on-github/about-milestones). Each milestone lasts **a month**.
+<br>
+We try our best, however there is no guarantee that all issues in a milestone will be closed.
 
 ### How issues are prioritized
 
