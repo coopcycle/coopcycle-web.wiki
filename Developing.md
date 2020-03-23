@@ -10,6 +10,12 @@ docker-compose exec postgres psql -U postgres -d coopcycle
 docker-compose run redis redis-cli -h redis -p 6379
 ```
 
+### Connect to Tile38 through Docker
+
+```
+docker-compose exec tile38 tile38-cli
+```
+
 ### Profiling the Webpack production build locally
 
 ```
