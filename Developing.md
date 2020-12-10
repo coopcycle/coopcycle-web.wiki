@@ -49,3 +49,11 @@ It is possible to [test remote push notifications](https://github.com/coopcycle/
 To achieve this, you need to define `fcm_server_api_key` in `app/config/parameters.yml` 
 
 In [Firebase Console](https://console.firebase.google.com/), go to _Settings > Cloud Messaging_ & grab the **Sender ID**
+
+### Test Stripe webhooks locally
+
+To test Stripe webhooks locally, install [Stripe CLI](https://stripe.com/docs/stripe-cli) & launch it
+
+```
+stripe listen --load-from-webhooks-api --forward-to localhost
+```
