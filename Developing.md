@@ -7,7 +7,7 @@ docker-compose exec postgres psql -U postgres -d coopcycle
 ### Connect to Redis through Docker
 
 ```
-docker-compose run redis redis-cli -h redis -p 6379
+docker-compose exec redis redis-cli -h redis -p 6379
 ```
 
 ### Connect to Tile38 through Docker
