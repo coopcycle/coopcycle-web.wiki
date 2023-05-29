@@ -11,5 +11,5 @@ If you are a technical collaborator, please get in touch with the team at contac
 2. A technical overview - [[ Technical Overview ]].
 3. Console commands to help you during development - [[ Developing ]].
 4. Our [Technical Blog]() that explains what we are working on now and what we hope to work on in the near future.
-5. Our [demo](www.demo.coopcycle.org) to see the platform in action
+5. Our [demo](https://demo.coopcycle.org/) to see the platform in action
 6. Our map of the architecture of the [web platform]() and the [mobile application]() to help you get oriented
