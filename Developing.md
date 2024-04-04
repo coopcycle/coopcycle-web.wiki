@@ -46,9 +46,14 @@ You can now create dashboards.
 
 It is possible to [test remote push notifications](https://github.com/coopcycle/coopcycle-app/wiki/Using-the-Android-Emulator#testing-remote-push-notifications) locally on Android using the emulator. 
 
-To achieve this, you need to define `fcm_server_api_key` in `app/config/parameters.yml` 
+To achieve this, you need
 
-In [Firebase Console](https://console.firebase.google.com/), go to _Settings > Cloud Messaging_ & grab the **Sender ID**
+1. Download a private key (.json file) for the Firebase Admin SDK service account (In [Firebase Console](https://console.firebase.google.com/) choose your Firebase project; go to Project settings -> Service accounts -> Firebase Admin SDK -> Generate new private key)
+
+2. Put the private key (.json file) in a folder accessible from a Docker container, for example: `var/push_notifications`
+
+3. Reference this file in the `.env` `FIREBASE_CREDENTIALS`, for example: `FIREBASE_CREDENTIALS=/var/www/html/var/push_notifications/dev-coopcycle-firebase-adminsdk.json`
+
 
 ### Test Stripe webhooks locally
 
