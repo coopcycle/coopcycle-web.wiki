@@ -42,9 +42,11 @@ Access: direct
 
 You can now create dashboards.
 
-### Configuring Firebase Cloud Messaging
+### Testing push notifications
 
-It is possible to [test remote push notifications](https://github.com/coopcycle/coopcycle-app/wiki/Using-the-Android-Emulator#testing-remote-push-notifications) locally on Android using the emulator. 
+#### Android: Configuring Firebase Cloud Messaging
+
+It is possible to [test remote push notifications](https://github.com/coopcycle/coopcycle-app/wiki/Using-the-Android-Emulator#testing-remote-push-notifications) locally on Android using the emulator or a physical device.
 
 To achieve this, you need
 
@@ -52,8 +54,30 @@ To achieve this, you need
 
 2. Put the private key (.json file) in a folder accessible from a Docker container, for example: `var/push_notifications`
 
-3. Reference this file in the `.env` `FIREBASE_CREDENTIALS`, for example: `FIREBASE_CREDENTIALS=/var/www/html/var/push_notifications/dev-coopcycle-firebase-adminsdk.json`
+3. Reference this key in the `.env` `FIREBASE_CREDENTIALS`, for example: `FIREBASE_CREDENTIALS=/var/www/html/var/push_notifications/dev-coopcycle-firebase-adminsdk.json`
 
+❗️the current setup (April 2024) require APNs to be configured for any push notifications to be send. If you want to test only android notifications, you can comment out `apnsClient` dependency and any usaged of it in `RemotePushNotificationManager` file https://github.com/coopcycle/coopcycle-web/blob/master/src/Service/RemotePushNotificationManager.php#L28
+
+#### iOS: Configuring Apple Push Notification service (APNs)
+
+Limited testing can be done in a simulator, but it requires preparing the notification payload manually, look for " In Simulator, drag and drop an APNs file onto the target simulator" in https://developer.apple.com/documentation/xcode-release-notes/xcode-11_4-release-notes
+
+Testing push notifications end-to-end require a physical device and Apple Developer Program subscription. 
+
+1. Follow instructions on https://developer.apple.com/documentation/usernotifications/establishing-a-token-based-connection-to-apns to generate and download a new private key (.p8 file)
+
+2. Put the private key (.p8 file) in a folder accessible from a Docker container, for example: `var/push_notifications`
+
+3. Reference this key and set other required parameters in the `.env`, for example: 
+
+```
+APNS_PRIVATE_KEY_FILE=/var/www/html/var/push_notifications/AuthKey_apns.p8
+APNS_CERTIFICATE_PASS_PHRASE=
+APNS_KEY_ID=PUT_YOUR_KEY_ID
+APNS_TEAM_ID=PUT_YOUR_TEAM_ID
+APNS_APP_BUNDLE_ID=PUT_YOUR_BUNDLE_ID
+APNS_IS_PRODUCTION_ENV=false
+```
 
 ### Test Stripe webhooks locally
 
