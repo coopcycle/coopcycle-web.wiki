@@ -8,8 +8,8 @@ A pain that can appear with Docker development is that your filesystem permissio
 docker compose exec php /bin/sh
 # in container shell
 chown -R www-data:www-data web/
-
-
+chown -R www-data:www-data var/
+```
 
 ## Configuration
 
