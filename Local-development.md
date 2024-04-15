@@ -1,4 +1,4 @@
-## Troubleshoot
+## Troubleshoot your local installation
 
 ### File permission issues in the docker environment
 
