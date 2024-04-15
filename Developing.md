@@ -1,29 +1,4 @@
-### Connect to PostgreSQL through Docker
-
-```
-docker-compose exec postgres psql -U postgres -d coopcycle
-```
-
-### Connect to Redis through Docker
-
-```
-docker-compose exec redis redis-cli -h redis -p 6379
-```
-
-### Connect to Tile38 through Docker
-
-```
-docker-compose exec tile38 tile38-cli
-```
-
-### Profiling the Webpack production build locally
-
-```
-docker-compose run webpack node_modules/.bin/encore production --json > stats.json
-```
-
-Then you can upload the `stats.json` file on [Webpack Analyse Tool](http://webpack.github.io/analyse/)
-
+## Configuration
 
 ### Testing push notifications
 
@@ -69,3 +44,31 @@ To test Stripe webhooks locally, install [Stripe CLI](https://stripe.com/docs/st
 ```
 stripe listen --load-from-webhooks-api --forward-to localhost
 ```
+
+## Tips
+
+### Connect to PostgreSQL through Docker
+
+```
+docker-compose exec postgres psql -U postgres -d coopcycle
+```
+
+### Connect to Redis through Docker
+
+```
+docker-compose exec redis redis-cli -h redis -p 6379
+```
+
+### Connect to Tile38 through Docker
+
+```
+docker-compose exec tile38 tile38-cli
+```
+
+### Profiling the Webpack production build locally
+
+```
+docker-compose run webpack node_modules/.bin/encore production --json > stats.json
+```
+
+Then you can upload the `stats.json` file on [Webpack Analyse Tool](http://webpack.github.io/analyse/)
