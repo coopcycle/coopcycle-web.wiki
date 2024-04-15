@@ -1,3 +1,16 @@
+## Troubleshoot
+
+### File permission issues in the docker environment
+
+A pain that can appear with Docker development is that your filesystem permissions or the permission on folder created by docker are not suitable for the docker's `www-data` user which is running the php process (different from your local `www-data`) user. If you have issues with restaurant images, riders's avatars or cache folder you may try the following.
+
+```
+docker compose exec php /bin/sh
+# in container shell
+chown -R www-data:www-data web/
+
+
+
 ## Configuration
 
 ### Testing push notifications
