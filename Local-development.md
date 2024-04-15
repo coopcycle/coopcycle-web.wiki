@@ -13,6 +13,12 @@ chown -R www-data:www-data var/
 
 ## Configuration
 
+### Testing with payments (Stripe)
+
+- Get a test publishable API key, test secret API key and stripe connect test ID
+- Save them in the form at [http://localhost/admin/settings](http://localhost/admin/settings)
+- To connect restaurant page to Stripe, go in the restaurant settings page 
+
 ### Testing push notifications
 
 #### Android: Configuring Firebase Cloud Messaging
