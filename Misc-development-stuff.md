@@ -1,4 +1,4 @@
-# Create a new (admin)user
+# Create a new (admin) user
 
 In the application directory
 
