@@ -74,3 +74,10 @@ Go to buy something in the app logged in with the user which has the email of th
 Select pay with card and the Mercadopago flow will be opened. Use the data of a [test credit card](https://www.mercadopago.com.ar/developers/es/guides/online-payments/checkout-pro/test-integration#bookmark_prueba_el_flujo_de_pago).
 If the checkout is successful you can log in to https://www.mercadopago.com with the seller user credentials and go to [activities](https://www.mercadopago.com.ar/activities#from-section=menu). You should see the sell in the list and if you go to its detail you can check the total amount of the sell, the discount of Mercadopago and the discount of delivery cost.
 
+#### (Push) Notifications and order/tasks events
+
+We have two ways to deal with the events/handler pattern in our code:
+ - PushNotification is a Command. It’s handled by PushNotificationHandler Command handler http://docs.simplebus.io/en/latest/Guides/command_bus.html which sends the data to RemotePushNotificationManager
+- we have events for the Orders and Tasks lifecycle. it’s an Event with Event subscribers: http://docs.simplebus.io/en/latest/Guides/event_bus.html . this library is not in active development anymore, and Symfony has built-in support for these patterns nowadays:
+  * Messenger: https://symfony.com/doc/current/messenger.html
+  * Events: https://symfony.com/doc/current/event_dispatcher.html
