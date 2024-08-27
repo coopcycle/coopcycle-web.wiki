@@ -5,7 +5,7 @@ In the application directory
 ```
 php bin/console nucleos:user:create [username]
 php bin/console nucleos:user:activate [username]
-php bin/console nucleos:user:promote
+php bin/console nucleos:user:promote [username] [role]
 ```
 
 # Implement soft deletion
