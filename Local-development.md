@@ -1,23 +1,18 @@
-## Troubleshoot your local installation
-
-### File permission issues in the docker environment
-
-A pain that can appear with Docker development is that your filesystem permissions or the permission on folder created by docker are not suitable for the docker's `www-data` user which is running the php process (different from your local `www-data`) user. If you have issues with restaurant images, riders's avatars or cache folder you may try the following.
-
-```
-docker compose exec php /bin/sh
-# in container shell
-chown -R www-data:www-data web/
-chown -R www-data:www-data var/
-```
-
-## Configuration
+## Local development
 
 ### Testing with payments (Stripe)
 
 - Get a test publishable API key, test secret API key and stripe connect test ID
 - Save them in the form at [http://localhost/admin/settings](http://localhost/admin/settings)
 - To connect restaurant page to Stripe, go in the restaurant settings page 
+
+### Test Stripe webhooks locally
+
+To test Stripe webhooks locally, install [Stripe CLI](https://stripe.com/docs/stripe-cli) & launch it
+
+```
+stripe listen --load-from-webhooks-api --forward-to localhost
+```
 
 ### Testing push notifications
 
@@ -56,12 +51,33 @@ APNS_APP_BUNDLE_ID=PUT_YOUR_BUNDLE_ID
 APNS_IS_PRODUCTION_ENV=false
 ```
 
-### Test Stripe webhooks locally
+### Testing frontend on mobile devices
 
-To test Stripe webhooks locally, install [Stripe CLI](https://stripe.com/docs/stripe-cli) & launch it
+1. Update with your local IP address and uncomment the following line in `webpack.config.js` (restart docker containers to apply changes):
 
 ```
-stripe listen --load-from-webhooks-api --forward-to localhost
+  // .setPublicPath('/build')
+
+  // Use this if you want to debug on a real device
+  .setPublicPath('http://192.168.0.11:8080')
+  .setManifestKeyPrefix('/build')
+```
+
+2. Use your local IP address from a mobile device to access a local instance.
+
+3. Use browser developer tools to inspect the web page on mobile device. For example: https://developer.chrome.com/docs/devtools/remote-debugging
+
+## Troubleshoot your local installation
+
+### File permission issues in the docker environment
+
+A pain that can appear with Docker development is that your filesystem permissions or the permission on folder created by docker are not suitable for the docker's `www-data` user which is running the php process (different from your local `www-data`) user. If you have issues with restaurant images, riders's avatars or cache folder you may try the following.
+
+```
+docker compose exec php /bin/sh
+# in container shell
+chown -R www-data:www-data web/
+chown -R www-data:www-data var/
 ```
 
 ## Tips
