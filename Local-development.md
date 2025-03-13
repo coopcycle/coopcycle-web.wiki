@@ -1,5 +1,3 @@
-## Local development
-
 ### Testing with payments (Stripe)
 
 - Get a test publishable API key, test secret API key and stripe connect test ID
@@ -66,6 +64,27 @@ APNS_IS_PRODUCTION_ENV=false
 2. Use your local IP address from a mobile device to access a local instance.
 
 3. Use browser developer tools to inspect the web page on mobile device. For example: https://developer.chrome.com/docs/devtools/remote-debugging
+
+### Testing with large amount of data (simulating high-volume instances)
+
+To test the application with a large amount of data, you can use Fixtures (https://github.com/nelmio/alice) to generate and load a large number of users, orders, etc. into the database.
+
+To do this, you can run the following command on the test environment:
+
+```sh
+docker compose exec php bin/console coopcycle:fixtures:load -s cypress/fixtures/setup.yml -f cypress/fixtures/high_volume_instance.yml --env test
+```
+
+Or inside `php` docker container:
+
+```
+bin/console coopcycle:fixtures:load -s cypress/fixtures/setup.yml -f cypress/fixtures/high_volume_instance.yml --env test
+```
+
+You can run such commands on dev environment as well, but it will override all your data.  Another option, when you need to access mock data from the dev environment, is to temporarily switch to a test database: 
+
+To do this, temporarily set `COOPCYCLE_DB_NAME` to `coopcycle_test` in `.env` file  https://github.com/coopcycle/coopcycle-web/blob/master/.env.dist#L19
+
 
 ## Troubleshoot your local installation
 
