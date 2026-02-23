@@ -119,6 +119,12 @@ docker compose exec redis redis-cli -h redis -p 6379
 docker compose exec tile38 tile38-cli
 ```
 
+### Connect to ClickHouse through Docker
+
+```
+docker compose exec clickhouse clickhouse-client --user coopcycle --password coopcycle --database coopcycle
+```
+
 ### Profiling the Webpack production build locally
 
 ```
