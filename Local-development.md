@@ -125,6 +125,13 @@ docker compose exec tile38 tile38-cli
 docker compose exec clickhouse clickhouse-client --user coopcycle --password coopcycle --database coopcycle
 ```
 
+### Exporting orders/tasks as CSV to S3 for ClickHouse
+
+```
+docker compose exec php bin/console coopcycle:export:orders --target="s3://minio:9000/exports/orders/instance=default" --s3-access-key="minio" --s3-secret-key="coopcycle" --format="parquet" --date-start=2026-01-01 --date-end=2026-12-31
+docker compose exec php bin/console coopcycle:export:tasks --target="s3://minio:9000/exports/tasks/instance=default" --s3-access-key="minio" --s3-secret-key="coopcycle" --format="parquet" --date-start=2026-01-01 --date-end=2026-12-31
+```
+
 ### Profiling the Webpack production build locally
 
 ```
